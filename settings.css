@@ -1,0 +1,48 @@
+:root { color-scheme: dark; background:#101318; }
+body.ytp-options-page, body.ytp-popup {
+  background:#101318; color:#f2f5f8; font-family:"Segoe UI",sans-serif;
+  scrollbar-color:#47525c transparent;
+}
+body.ytp-popup { width:460px; min-width:360px; padding:0 12px 12px; }
+.popup-head,.options-head { border:0; padding:18px 8px 12px; }
+.popup-head strong { font-size:17px; letter-spacing:-.3px; }
+.popup-status { padding:0 8px 14px; color:#aab8c5; }
+.options-head p a { color:#91deca; }
+body #root .ytp-settings {
+  --ytp-accent:#147965; --ytp-border:#35404b; --ytp-muted:#aab7c4;
+  --yt-spec-raised-background:#222b35;
+  border:1px solid #2a333f; border-radius:16px; background:#181e26;
+  padding:clamp(14px,3vw,26px); font:14px/1.45 "Segoe UI", sans-serif;
+}
+#root .ytp-settings h4 {
+  font-size:12px; color:#92decb; letter-spacing:.075em;
+  padding-top:18px; margin:18px 0 12px; border-top:1px solid var(--ytp-border);
+}
+#root .ytp-settings h4:first-child { margin:0 0 10px; padding:0; border:0; }
+#root .ytp-field { margin:9px 0; min-height:26px; font-size:13px; }
+#root .ytp-field select, #root input[type=text] {
+  border-radius:8px; padding:6px 8px; font:inherit; background:#242d38;
+}
+#root select { width:49%; }
+#root .ytp-group { background:#131920; padding:14px; border-radius:12px; }
+#root .ytp-group-title { font-size:14px; margin-bottom:12px; }
+#root input[type=range] { accent-color:#87d9c4; }
+#root .ytp-actions { flex-wrap:wrap; gap:8px; margin-top:16px; }
+#root .ytp-btn { border-radius:9px !important; font-weight:600 !important; }
+#root :focus-visible { outline:2px solid #87d9c4 !important; outline-offset:2px; }
+#root .ytp-support { display:block; border:0; border-top:1px solid var(--ytp-border); border-radius:0; background:none; padding:14px 0 6px; color:var(--ytp-muted); font-size:12px; }
+#root summary { cursor:pointer; width:fit-content; }
+#root summary:hover, #root .ytp-support-link:hover { color:#92decb; }
+#root .ytp-support-contact { display:inline-block; margin-top:6px; color:#aab7c4; }
+#root .ytp-support-links { margin:10px 0; }
+.ytp-popup .ytp-track-grid { display:grid; grid-template-columns:minmax(0,1fr); }
+.ytp-options-page #root details.ytp-support {
+  margin:0 0 22px; padding:18px 20px; border:1px solid #786139;
+  background:linear-gradient(115deg,#3b3024,#252427 80%); border-radius:14px;
+  color:#e4d8c6; font-size:13px;
+}
+.ytp-options-page #root .ytp-support summary {font-size:17px;font-weight:650;color:#ffda8b}
+.ytp-options-page #root .ytp-support p {margin:8px 0 12px}
+.ytp-options-page #root .ytp-support-link {font-size:13px;padding:6px 12px;color:#ffe4ae;border-color:#856c44;background:#332b23}
+.ytp-options-page #root .ytp-support-link:hover {background:#ffe0a2;color:#292219}
+.ytp-options-page #root .ytp-support-contact {color:#ebd5af}

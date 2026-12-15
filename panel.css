@@ -1,0 +1,1367 @@
+﻿/* ===== YouTube: панель расшифровки ===== */
+
+/* --- контейнеры расширения в панели --- */
+
+.ytp-ext-panel #content > .ytp-own {
+  flex: 0 0 auto;
+  position: relative;
+  z-index: 2;
+}
+
+.ytp-ext-panel #content > .ytp-own.ytp-own-solid {
+  flex: 1 1 auto;
+  min-height: 0;
+}
+
+.ytp-own:empty {
+  display: none;
+}
+
+.ytp-own {
+  flex: 0 0 auto;
+  min-width: 0;
+  padding: 2px 12px 14px;
+}
+
+.ytp-own.ytp-own-solid {
+  flex: 1 1 auto;
+  min-height: 0;
+  overflow-y: auto;
+  scrollbar-width: thin;
+}
+
+.ytp-note {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  padding: 10px 4px;
+  font-size: 13px;
+  line-height: 1.5;
+  color: var(--yt-spec-text-secondary, #aaa);
+}
+
+.ytp-loading-note {
+  color: var(--yt-spec-text-primary, #f1f1f1);
+}
+
+.ytp-load-spinner {
+  display: inline-block;
+  flex: 0 0 auto;
+  width: 15px;
+  height: 15px;
+  border: 2px solid rgba(255, 255, 255, 0.22);
+  border-top-color: var(--ytp-accent, #ff4e45);
+  border-radius: 50%;
+  animation: ytp-load-spinner-turn 720ms linear infinite;
+}
+
+@keyframes ytp-load-spinner-turn {
+  to { transform: rotate(360deg); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .ytp-load-spinner {
+    animation: none;
+  }
+}
+
+.ytp-tools {
+  position: sticky;
+  top: 0;
+  z-index: 4;
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+  gap: 8px;
+  min-width: 0;
+  padding: 8px 12px 10px;
+  border-bottom: 1px solid var(--ytp-border, rgba(255,255,255,.08));
+  background: var(--yt-spec-base-background, #0f0f0f);
+  container: ytp-tools / inline-size;
+}
+
+/* Шапка: вкладки, справа «К текущей реплике», затем шестерёнка и крестик.
+   Порядок один и тот же в обоих режимах, поэтому кнопки не перескакивают. */
+.ytp-main-row {
+  flex-wrap: wrap;
+  row-gap: 6px;
+}
+
+.ytp-tabs-row {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  min-width: 0;
+}
+
+/* Нативную шапку панели («В этом видео» с полосой-разделителем) убираем:
+   вкладки и кнопку закрытия мы показываем сами. */
+.ytp-ext-panel ytd-engagement-panel-title-header-renderer {
+  display: none !important;
+}
+
+/* Тело панели получает воздух под шапкой. */
+.ytp-ext-panel #content {
+  padding-top: 8px !important;
+}
+
+/* Статус загрузки: отдельная строка над поиском. */
+.ytp-status {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  min-width: 0;
+  padding: 2px 2px 4px;
+  color: var(--yt-spec-text-primary, #f1f1f1);
+  font: 500 12px/1.4 Roboto, Arial, sans-serif;
+}
+
+.ytp-status[hidden] {
+  display: none !important;
+}
+
+.ytp-status-text {
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.ytp-tools-row {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  min-width: 0;
+}
+
+.ytp-jump-row {
+  justify-content: stretch;
+}
+
+.ytp-search-row {
+  justify-content: space-between;
+}
+
+/* Единая кнопка тулбара: чёрный фон, один размер, один радиус. */
+.ytp-tool-button {
+  appearance: none;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  box-sizing: border-box;
+  height: 32px;
+  min-width: 32px;
+  min-height: 32px;
+  padding: 0 12px;
+  border: 1px solid rgba(255,255,255,.14);
+  border-radius: 16px;
+  background: #0f0f0f;
+  color: #f1f1f1;
+  font: 500 13px/1 Roboto, Arial, sans-serif;
+  white-space: nowrap;
+  cursor: pointer;
+  transition: background-color 140ms ease, border-color 140ms ease, color 140ms ease;
+}
+
+.ytp-tool-button:hover {
+  background: #272727;
+  border-color: rgba(255,255,255,.28);
+  color: #fff;
+}
+
+.ytp-tool-button:focus-visible {
+  outline: 2px solid #ffb74d;
+  outline-offset: 2px;
+}
+
+.ytp-tool-button svg {
+  display: block;
+  flex: 0 0 auto;
+  width: 18px;
+  height: 18px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.8;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+/* Кнопка «К текущей реплике» — только иконка, но втрое шире обычной
+   и с чёрным фоном, как у шестерёнки. */
+.ytp-jump-button {
+  flex: 0 0 auto;
+  width: 96px;
+  min-width: 96px;
+  padding: 0;
+  background: #0f0f0f;
+}
+
+.ytp-jump-button span {
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.ytp-jump-button:hover {
+  border-color: rgba(255,255,255,.28);
+  background: #272727;
+  color: #fff;
+}
+
+.ytp-jump-button[aria-pressed="true"] {
+  border-color: rgba(255,255,255,.4);
+  background: #0f0f0f;
+  color: #fff;
+}
+
+.ytp-jump-button[aria-pressed="false"] {
+  background: #0f0f0f;
+  color: #aaa;
+}
+
+.ytp-solid-language-button {
+  flex: 0 0 auto;
+  min-width: 36px;
+  padding: 0 8px;
+  border: 1px solid var(--ytp-border, rgba(255,255,255,.15));
+  background: rgba(255,255,255,.035);
+}
+
+.ytp-solid-language-label {
+  white-space: nowrap;
+}
+
+.ytp-solid-language-button:hover,
+.ytp-solid-language-button[aria-pressed="true"] {
+  border-color: rgba(255,213,79,.45);
+  color: #ffd54f;
+}
+
+.ytp-solid-language-button:disabled {
+  display: none !important;
+}
+
+.ytp-native-mode-chip,
+.ytp-native-mode-host .ytChipShapeButton,
+.ytp-native-mode-host button,
+.ytp-native-mode-host [role="button"] {
+  display: inline-flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  box-sizing: border-box !important;
+  width: auto !important;
+  height: 32px !important;
+  min-width: 0 !important;
+  min-height: 32px !important;
+  max-height: 32px !important;
+  margin: 0 !important;
+  padding: 0 12px !important;
+  border: 1px solid rgba(255,255,255,.14) !important;
+  border-radius: 16px !important;
+  background: #0f0f0f !important;
+  box-shadow: none !important;
+  overflow: hidden !important;
+  color: #f1f1f1 !important;
+  font: 500 14px/1 Roboto, Arial, sans-serif !important;
+  text-decoration: none !important;
+  transition: background-color 140ms ease, border-color 140ms ease, color 140ms ease !important;
+}
+
+/* YouTube вкладывает текст в собственные «чипы» с белой заливкой.
+   Убираем её, иначе поверх нашего фона остаётся белая плашка. */
+.ytp-native-mode-chip *,
+.ytp-native-mode-host .ytChipShapeButton *,
+.ytp-native-mode-host button *,
+.ytp-native-mode-host [role="button"] * {
+  box-sizing: border-box !important;
+  height: auto !important;
+  min-height: 0 !important;
+  margin: 0 !important;
+  padding: 0 !important;
+  border: 0 !important;
+  border-radius: 0 !important;
+  background: transparent !important;
+  box-shadow: none !important;
+  color: inherit !important;
+  font: inherit !important;
+  line-height: inherit !important;
+  white-space: nowrap !important;
+}
+
+/* Вкладки «Эпизоды / Расшифровка видео» — группой сразу после поиска. */
+.ytp-tabs {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  flex: 0 1 auto;
+  min-width: 0;
+}
+
+.ytp-tab-button {
+  appearance: none;
+  display: inline-flex !important;
+  align-items: center;
+  justify-content: center;
+  box-sizing: border-box;
+  flex: 0 0 auto;
+  min-width: 0;
+  max-width: 150px;
+  height: 32px;
+  min-height: 32px;
+  padding: 0 10px;
+  border: 1px solid rgba(255,255,255,.14);
+  border-radius: 16px;
+  background: #0f0f0f;
+  color: #f1f1f1;
+  font: 500 13px/1 Roboto, Arial, sans-serif;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  cursor: pointer;
+  transition: background-color 140ms ease, border-color 140ms ease, color 140ms ease;
+}
+
+.ytp-tab-button:hover {
+  border-color: rgba(255,255,255,.28);
+  background: #272727;
+  color: #fff;
+}
+
+.ytp-tab-button[aria-selected="true"] {
+  border-color: rgba(255,255,255,.4);
+  background: #272727;
+  color: #fff;
+}
+
+.ytp-tab-button:focus-visible {
+  outline: 2px solid #ffb74d;
+  outline-offset: 2px;
+}
+
+/* Пока наша панель смонтирована, родная строка вкладок скрыта:
+   её функции выполняют кнопки справа от «К текущей реплике». */
+.ytp-ext-panel .ytp-native-chipbar,
+.ytp-ext-panel .ytChipBarViewModelHost,
+.ytp-ext-panel yt-chip-bar-view-model {
+  display: none !important;
+}
+
+/* Родные вкладки в режиме «Хронология» — тот же стиль без задержки. */
+.ytp-native-chipbar,
+ytd-engagement-panel-section-list-renderer .ytChipBarViewModelHost,
+ytd-engagement-panel-section-list-renderer yt-chip-bar-view-model {
+  column-gap: 10px !important;
+  row-gap: 10px !important;
+}
+
+.ytd-engagement-panel-section-list-renderer .ytChipBarViewModelChipWrapper,
+.ytd-engagement-panel-section-list-renderer chip-view-model {
+  margin: 0 !important;
+  padding: 0 !important;
+}
+
+ytd-engagement-panel-section-list-renderer chip-view-model button[role="tab"],
+ytd-engagement-panel-section-list-renderer .ytChipShapeButtonReset,
+.ytp-native-chipbar chip-view-model button[role="tab"],
+.ytp-native-chipbar .ytChipShapeButtonReset {
+  display: inline-flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  box-sizing: border-box !important;
+  width: auto !important;
+  height: 32px !important;
+  min-height: 32px !important;
+  max-height: 32px !important;
+  margin: 0 !important;
+  padding: 0 12px !important;
+  border: 1px solid rgba(255,255,255,.14) !important;
+  border-radius: 16px !important;
+  background: #0f0f0f !important;
+  box-shadow: none !important;
+  overflow: hidden !important;
+  color: #f1f1f1 !important;
+  font: 500 13px/1 Roboto, Arial, sans-serif !important;
+}
+
+ytd-engagement-panel-section-list-renderer chip-view-model button[role="tab"] *,
+ytd-engagement-panel-section-list-renderer .ytChipShapeButtonReset *,
+.ytp-native-chipbar chip-view-model button[role="tab"] *,
+.ytp-native-chipbar .ytChipShapeButtonReset * {
+  box-sizing: border-box !important;
+  height: auto !important;
+  min-height: 0 !important;
+  margin: 0 !important;
+  padding: 0 !important;
+  border: 0 !important;
+  border-radius: 0 !important;
+  background: transparent !important;
+  box-shadow: none !important;
+  color: inherit !important;
+  font: inherit !important;
+  line-height: inherit !important;
+  white-space: nowrap !important;
+}
+
+ytd-engagement-panel-section-list-renderer chip-view-model button[role="tab"][aria-selected="true"],
+ytd-engagement-panel-section-list-renderer .ytChipShapeButtonReset[aria-selected="true"],
+.ytp-native-chipbar chip-view-model button[role="tab"][aria-selected="true"],
+.ytp-native-chipbar .ytChipShapeButtonReset[aria-selected="true"] {
+  border-color: rgba(255,255,255,.4) !important;
+  background: #272727 !important;
+  color: #fff !important;
+}
+
+.ytp-native-mode-chip yt-touch-feedback-shape {
+  display: none !important;
+}
+
+.ytp-native-mode-host {
+  margin: 0 !important;
+  padding: 0 !important;
+  border: 0 !important;
+  background: transparent !important;
+  box-shadow: none !important;
+}
+
+.ytp-native-mode-chip:hover:not(.ytp-native-mode-current),
+.ytp-native-mode-host .ytChipShapeButton:hover:not(.ytp-native-mode-current),
+.ytp-native-mode-host button:hover:not(.ytp-native-mode-current),
+.ytp-native-mode-host [role="button"]:hover:not(.ytp-native-mode-current) {
+  border-color: rgba(255,255,255,.28) !important;
+  background: #272727 !important;
+  color: #fff !important;
+}
+
+.ytp-native-mode-chip.ytp-native-mode-current,
+.ytp-native-mode-host .ytp-native-mode-current {
+  border-color: rgba(255,255,255,.4) !important;
+  background: #272727 !important;
+  color: #fff !important;
+}
+
+.ytp-native-mode-chip:focus-visible,
+.ytp-native-mode-host .ytChipShapeButton:focus-visible,
+.ytp-native-mode-host button:focus-visible,
+.ytp-native-mode-host [role="button"]:focus-visible {
+  outline: 2px solid #ffb74d !important;
+  outline-offset: 2px !important;
+}
+
+.ytp-gear-button {
+  margin-left: auto;
+}
+
+/* Шестерёнка — заполненная иконка, а не контур. */
+.ytp-gear-button svg {
+  fill: currentColor;
+  stroke: none;
+}
+
+@container ytp-tools (max-width: 260px) {
+  .ytp-jump-button span {
+    display: none;
+  }
+  .ytp-solid-language-label {
+    display: none;
+  }
+  .ytp-jump-button {
+    flex: 0 0 auto;
+    width: 72px;
+    min-width: 72px;
+  }
+}
+
+.ytp-search-collapsed {
+  display: none !important;
+}
+
+.ytp-search-fallback[hidden] {
+  display: none !important;
+}
+
+.ytp-search-fallback {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  min-width: 0;
+  padding: 2px 0 0;
+}
+
+.ytp-search-fallback-input {
+  flex: 1 1 120px;
+  width: 100%;
+  min-width: 0;
+  height: 36px;
+  padding: 0 11px;
+  border: 1px solid var(--ytp-border, rgba(255,255,255,.16));
+  border-radius: 8px;
+  background: #181818;
+  color: #f1f1f1;
+  font: 400 13px/1.2 Roboto, Arial, sans-serif;
+}
+
+.ytp-search-fallback-input::placeholder {
+  color: #aaa;
+}
+
+.ytp-search-fallback-input:focus-visible {
+  border-color: #ff4e45;
+  outline: 2px solid rgba(255,78,69,.42);
+  outline-offset: 1px;
+}
+
+.ytp-search-count {
+  flex: 0 0 auto;
+  min-width: 54px;
+  color: #ccc;
+  font: 400 11px/1.2 Roboto, Arial, sans-serif;
+  text-align: center;
+  white-space: nowrap;
+}
+
+.ytp-search-nav,
+.ytp-search-close {
+  appearance: none;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex: 0 0 34px;
+  width: 34px;
+  height: 34px;
+  padding: 0;
+  border: 1px solid rgba(255,255,255,.12);
+  border-radius: 8px;
+  background: #292929;
+  color: #eee;
+  cursor: pointer;
+}
+
+.ytp-search-nav svg,
+.ytp-search-close svg {
+  display: block;
+  width: 17px;
+  height: 17px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.ytp-search-nav:disabled {
+  opacity: .4;
+  cursor: default;
+}
+
+.ytp-search-nav:not(:disabled):hover,
+.ytp-search-close:hover {
+  border-color: #ff4e45;
+  background: #383838;
+}
+
+.ytp-search-nav:focus-visible,
+.ytp-search-close:focus-visible {
+  outline: 2px solid #ffb74d;
+  outline-offset: 2px;
+}
+
+.ytp-ext-panel .ytp-search-match {
+  outline: 1px solid rgba(255,213,79,.55) !important;
+  outline-offset: 2px;
+  border-radius: 4px;
+}
+
+.ytp-ext-panel .ytp-search-current {
+  outline: 2px solid #ff4e45 !important;
+  outline-offset: 3px;
+  border-radius: 4px;
+}
+
+@container ytp-tools (max-width: 340px) {
+  .ytp-search-count {
+    display: none;
+  }
+}
+
+.ytp-ext-panel .ytp-current {
+  animation-duration: var(--ytp-glow-duration, 1400ms);
+  animation-timing-function: ease-in-out;
+  animation-iteration-count: 1;
+  animation-fill-mode: both;
+}
+
+.ytp-ext-panel .ytp-current.ytp-glow-pulse {
+  animation-name: ytp-glow-pulse;
+}
+
+.ytp-ext-panel .ytp-current.ytp-glow-bounce {
+  animation-name: ytp-glow-bounce;
+}
+
+.ytp-ext-panel .ytp-current.ytp-glow-flicker {
+  animation-name: ytp-glow-flicker;
+}
+
+.ytp-ext-panel .ytp-current.ytp-glow-none {
+  animation: none;
+}
+
+.ytp-ext-panel .ytp-current.ytp-active-text-color {
+  color: var(--ytp-current-text-color, #ffd54f) !important;
+}
+
+@keyframes ytp-glow-pulse {
+  0%, 100% { filter: brightness(1); }
+  50% { filter: brightness(1.16); }
+}
+
+@keyframes ytp-glow-bounce {
+  0%, 100% { text-shadow: 0 0 2px var(--ytp-current-glow), 0 0 8px var(--ytp-current-glow-soft); }
+  45% { text-shadow: 0 0 5px var(--ytp-current-glow), 0 0 16px var(--ytp-current-glow-soft); }
+  55% { text-shadow: 0 0 3px var(--ytp-current-glow), 0 0 11px var(--ytp-current-glow-soft); }
+}
+
+@keyframes ytp-glow-flicker {
+  0%, 100% { opacity: 1; }
+  42% { opacity: .88; }
+  46% { opacity: 1; }
+  72% { opacity: .92; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .ytp-ext-panel .ytp-current {
+    animation: none !important;
+    transition: none !important;
+  }
+}
+/* ===== Анимации самого текста (без свечения) =====
+   Анимируют transform/opacity/color самой реплики, а не text-shadow.
+   В сплошном режиме предложения — inline-спаны, им нужен inline-block. */
+.ytp-ext-panel .ytp-current[class*="ytp-text-anim-"] {
+  text-shadow: none !important;
+}
+
+.ytp-ext-panel .ytp-current[class*="ytp-text-anim-"] {
+  animation-duration: var(--ytp-anim-duration, 1400ms);
+  animation-timing-function: ease-in-out;
+  animation-iteration-count: 1;
+  animation-fill-mode: both;
+  transform-origin: center;
+  will-change: transform, opacity, color;
+}
+
+.ytp-own-solid .ytp-current[class*="ytp-text-anim-"] {
+  display: inline-block;
+}
+
+.ytp-ext-panel .ytp-current.ytp-text-anim-wave { animation-name: ytp-ta-wave; }
+.ytp-ext-panel .ytp-current.ytp-text-anim-pop { animation-name: ytp-ta-pop; }
+.ytp-ext-panel .ytp-current.ytp-text-anim-slide { animation-name: ytp-ta-slide; }
+.ytp-ext-panel .ytp-current.ytp-text-anim-swing { animation-name: ytp-ta-swing; }
+.ytp-ext-panel .ytp-current.ytp-text-anim-hue { animation-name: ytp-ta-hue; }
+.ytp-ext-panel .ytp-current.ytp-text-anim-blink { animation-name: ytp-ta-blink; }
+.ytp-ext-panel .ytp-current.ytp-text-anim-shake { animation-name: ytp-ta-shake; }
+.ytp-ext-panel .ytp-current.ytp-text-anim-text-bounce { animation-name: ytp-ta-bounce; }
+
+@keyframes ytp-ta-wave {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-3px); }
+}
+
+@keyframes ytp-ta-pop {
+  0%, 100% { transform: scale(1); }
+  50% { transform: scale(1.06); }
+}
+
+@keyframes ytp-ta-slide {
+  0% { transform: translateY(5px); opacity: .35; }
+  45% { transform: translateY(0); opacity: 1; }
+  100% { transform: translateY(0); opacity: 1; }
+}
+
+@keyframes ytp-ta-swing {
+  0%, 100% { transform: rotate(0deg); }
+  25% { transform: rotate(1.2deg); }
+  75% { transform: rotate(-1.2deg); }
+}
+
+@keyframes ytp-ta-hue {
+  0%, 100% { color: var(--ytp-current-text-color, #ffd54f); }
+  50% { color: #8be9fd; }
+}
+
+@keyframes ytp-ta-blink {
+  0%, 100% { opacity: 1; }
+  50% { opacity: .4; }
+}
+
+@keyframes ytp-ta-shake {
+  0%, 100% { transform: translateX(0); }
+  20% { transform: translateX(-1.5px); }
+  40% { transform: translateX(1.5px); }
+  60% { transform: translateX(-1px); }
+  80% { transform: translateX(1px); }
+}
+
+@keyframes ytp-ta-bounce {
+  0%, 100% { transform: translateY(0); }
+  30% { transform: translateY(-4px); }
+  50% { transform: translateY(0); }
+  70% { transform: translateY(-2px); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .ytp-ext-panel .ytp-current[class*="ytp-text-anim-"] {
+    animation: none !important;
+  }
+}
+
+.ytp-sep {
+  margin: 16px 0 8px;
+  padding-top: 10px;
+  border-top: 1px dashed var(--yt-spec-10-percent-layer, #3f3f3f);
+  font-size: 11px;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--yt-spec-text-secondary, #aaa);
+}
+
+.ytp-text p {
+  margin: 0 0 0.7em;
+}
+
+/* Активная реплика: свечение текста (глоу) вместо заливки блока.
+   text-shadow наследуется, поэтому светятся и вложенные узлы реплики;
+   цвет текста при этом не меняется. */
+.ytp-ext-panel .ytp-current {
+  text-shadow:
+    0 0 3px var(--ytp-current-glow, rgba(255, 213, 79, 0.72)),
+    0 0 10px var(--ytp-current-glow-soft, rgba(255, 213, 79, 0.24));
+  transition: text-shadow 120ms linear, color 120ms linear;
+}
+
+.ytp-ext-panel .ytp-current.ytp-glow-pulse {
+  animation: ytp-glow-pulse var(--ytp-glow-duration, 1400ms) ease-in-out 1 both;
+}
+
+.ytp-ext-panel .ytp-current.ytp-glow-bounce {
+  animation: ytp-glow-bounce var(--ytp-glow-duration, 1400ms) ease-in-out 1 both;
+}
+
+.ytp-ext-panel .ytp-current.ytp-glow-flicker {
+  animation: ytp-glow-flicker var(--ytp-glow-duration, 1400ms) ease-in-out 1 both;
+}
+
+.ytp-ext-panel .ytp-current.ytp-glow-none {
+  animation: none;
+}
+
+.ytp-ext-panel .ytp-current.ytp-active-text-color {
+  color: var(--ytp-current-text-color, #ffd54f) !important;
+}
+
+@keyframes ytp-glow-pulse {
+  0%, 100% {
+    text-shadow:
+      0 0 2px var(--ytp-current-glow, rgba(255, 213, 79, 0.72)),
+      0 0 7px var(--ytp-current-glow-soft, rgba(255, 213, 79, 0.24));
+  }
+  50% {
+    text-shadow:
+      0 0 4px var(--ytp-current-glow, rgba(255, 213, 79, 0.82)),
+      0 0 13px var(--ytp-current-glow-soft, rgba(255, 213, 79, 0.3));
+  }
+}
+
+@keyframes ytp-glow-bounce {
+  0%, 100% {
+    text-shadow: 0 0 2px var(--ytp-current-glow), 0 0 7px var(--ytp-current-glow-soft);
+  }
+  42% {
+    text-shadow: 0 0 5px var(--ytp-current-glow), 0 0 15px var(--ytp-current-glow-soft);
+  }
+  58% {
+    text-shadow: 0 0 3px var(--ytp-current-glow), 0 0 10px var(--ytp-current-glow-soft);
+  }
+}
+
+@keyframes ytp-glow-flicker {
+  0%, 100% {
+    text-shadow: 0 0 3px var(--ytp-current-glow), 0 0 9px var(--ytp-current-glow-soft);
+  }
+  48% {
+    text-shadow: 0 0 1px var(--ytp-current-glow), 0 0 4px var(--ytp-current-glow-soft);
+  }
+  52% {
+    text-shadow: 0 0 4px var(--ytp-current-glow), 0 0 12px var(--ytp-current-glow-soft);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .ytp-ext-panel .ytp-current {
+    animation: none !important;
+  }
+}
+
+/* В сплошном тексте подсвечивается текущее предложение (span с
+   data-ytp-start) — общий правил выше достаточно, фон не нужен. */
+
+/* ===== Настройки (панель на странице и popup) ===== */
+
+.ytp-settings {
+  --ytp-text: var(--yt-spec-text-primary, #f1f1f1);
+  --ytp-muted: var(--yt-spec-text-secondary, #aaa);
+  --ytp-border: var(--yt-spec-10-percent-layer, #3f3f3f);
+  --ytp-accent: #ff4e45;
+  background: var(--yt-spec-badge-chip-background, #212121);
+  color: var(--ytp-text);
+  padding: 10px 14px 14px;
+  border-bottom: 1px solid var(--ytp-border);
+  font-family: Roboto, Arial, sans-serif;
+  font-size: 13px;
+  flex: 0 1 auto;
+  min-height: 0;
+  max-height: 60vh;
+  overflow-y: auto;
+  scrollbar-width: thin;
+  box-sizing: border-box;
+  width: 100%;
+  overflow-x: hidden;
+}
+
+.ytp-settings *,
+.ytp-settings *::before,
+.ytp-settings *::after {
+  box-sizing: border-box;
+}
+
+.ytp-settings[hidden] {
+  display: none !important;
+}
+
+.ytp-settings h4 {
+  font-size: 11px;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: var(--ytp-muted);
+  margin: 14px 0 6px;
+  font-weight: 600;
+}
+
+.ytp-settings h4:first-child {
+  margin-top: 0;
+}
+
+.ytp-group {
+  min-width: 0;
+  border: 1px solid var(--ytp-border);
+  border-radius: 8px;
+  padding: 8px 10px;
+  margin: 8px 0;
+}
+
+.ytp-group-title {
+  font-size: 12px;
+  font-weight: 600;
+  margin-bottom: 6px;
+}
+
+.ytp-field {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  margin: 6px 0;
+  font-size: 12.5px;
+  min-width: 0;
+}
+
+.ytp-field label {
+  flex: 1 1 auto;
+  min-width: 0;
+  color: var(--ytp-text);
+  overflow-wrap: anywhere;
+}
+
+.ytp-field select,
+.ytp-field input[type="text"] {
+  background: var(--yt-spec-raised-background, #2a2a2a);
+  color: var(--ytp-text);
+  border: 1px solid var(--ytp-border);
+  border-radius: 6px;
+  padding: 4px 6px;
+  font-size: 12px;
+  min-width: 0;
+  max-width: 58%;
+  font-family: inherit;
+}
+
+.ytp-field input[type="range"] {
+  flex: 0 1 44%;
+  min-width: 72px;
+  max-width: 44%;
+  accent-color: var(--ytp-accent);
+}
+
+/* Выбор цвета внутри popup: hex-поле и палитра.
+   Системный диалог <input type=color> в popup Firefox закрывает сам popup
+   по потере фокуса — событие change не доходило до сохранения. */
+.ytp-color-row input[type="text"] {
+  flex: 0 0 auto;
+  width: 84px;
+  max-width: 84px;
+  font-family: "Courier New", monospace;
+  font-size: 12px;
+}
+
+.ytp-swatch {
+  flex: 0 0 auto;
+  width: 30px;
+  height: 26px;
+  padding: 0;
+  border: 1px solid var(--ytp-border);
+  border-radius: 6px;
+  cursor: pointer;
+  background: #fff;
+}
+
+.ytp-swatch:hover,
+.ytp-swatch:focus-visible {
+  border-color: var(--ytp-accent);
+  outline: none;
+}
+
+.ytp-palette {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 5px;
+  padding: 7px;
+  margin-top: 6px;
+  border: 1px solid var(--ytp-border);
+  border-radius: 6px;
+  background: var(--yt-spec-raised-background, #2a2a2a);
+}
+
+.ytp-palette[hidden] {
+  display: none !important;
+}
+
+.ytp-palette .ytp-swatch {
+  width: 22px;
+  height: 22px;
+  border-radius: 4px;
+}
+
+.ytp-value {
+  min-width: 46px;
+  text-align: right;
+  font-size: 11.5px;
+  color: var(--ytp-muted);
+  font-variant-numeric: tabular-nums;
+}
+
+.ytp-display-group .ytp-field {
+  margin: 8px 0;
+}
+
+.ytp-track-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 8px;
+  min-width: 0;
+}
+
+.ytp-highlight-controls.is-disabled {
+  opacity: .46;
+}
+
+.ytp-active-text-controls.is-disabled {
+  opacity: .46;
+}
+
+.ytp-settings :disabled {
+  cursor: not-allowed !important;
+}
+
+.ytp-switch {
+  position: relative;
+  width: 38px;
+  height: 21px;
+  flex: 0 0 auto;
+}
+
+.ytp-switch input {
+  position: absolute;
+  inset: 0;
+  opacity: 0;
+  margin: 0;
+  cursor: pointer;
+  z-index: 1;
+}
+
+.ytp-switch span {
+  position: absolute;
+  inset: 0;
+  border-radius: 11px;
+  background: #4d4d4d;
+  transition: background 0.15s ease;
+}
+
+.ytp-switch span::after {
+  content: "";
+  position: absolute;
+  top: 3px;
+  left: 3px;
+  width: 15px;
+  height: 15px;
+  border-radius: 50%;
+  background: #f1f1f1;
+  transition: transform 0.15s ease;
+}
+
+.ytp-switch input:checked + span {
+  background: var(--ytp-accent);
+}
+
+.ytp-switch input:checked + span::after {
+  transform: translateX(17px);
+}
+
+.ytp-preview {
+  padding: 8px;
+  margin-top: 6px;
+  border-radius: 6px;
+  background: var(--yt-spec-base-background, #0f0f0f);
+  border: 1px solid var(--ytp-border);
+  line-height: 1.6;
+  white-space: pre-wrap;
+  word-break: break-word;
+}
+
+.ytp-hint {
+  font-size: 11px;
+  color: var(--ytp-muted);
+  line-height: 1.4;
+  margin: 4px 0 0;
+}
+
+.ytp-actions {
+  display: flex;
+  gap: 8px;
+  margin-top: 10px;
+  flex-wrap: wrap;
+}
+
+.ytp-btn {
+  appearance: none;
+  box-sizing: border-box !important;
+  border: 1px solid var(--ytp-border) !important;
+  background: var(--yt-spec-raised-background, #2a2a2a) !important;
+  color: var(--ytp-text) !important;
+  border-radius: 6px !important;
+  padding: 6px 12px !important;
+  min-height: 32px !important;
+  font-size: 12px !important;
+  line-height: 1.25 !important;
+  cursor: pointer !important;
+  font-family: inherit !important;
+  font-weight: 500 !important;
+  text-align: center !important;
+  transition: background-color 120ms ease, border-color 120ms ease, filter 120ms ease;
+}
+
+.ytp-btn:hover {
+  filter: brightness(1.15) !important;
+}
+
+.ytp-btn:focus-visible {
+  outline: 2px solid #ffb74d !important;
+  outline-offset: 2px !important;
+}
+
+.ytp-btn.ytp-primary {
+  background: var(--ytp-accent) !important;
+  border-color: var(--ytp-accent) !important;
+  color: #fff !important;
+}
+
+.ytp-support {
+  display: grid;
+  gap: 10px;
+  margin: 18px 0 2px;
+  padding: 12px;
+  border: 1px solid var(--ytp-border);
+  border-radius: 10px;
+  background: rgba(255,255,255,.025);
+}
+
+.ytp-support-heading {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 6px 12px;
+}
+
+.ytp-support-heading strong {
+  display: block;
+  color: var(--ytp-text);
+  font-size: 12.5px;
+}
+
+.ytp-support-heading p {
+  margin: 4px 0 0;
+  color: var(--ytp-muted);
+  font-size: 11px;
+  line-height: 1.4;
+}
+
+.ytp-support-author,
+.ytp-support-contact {
+  color: #e8c568;
+  font-size: 11px;
+  text-decoration: none;
+  text-underline-offset: 3px;
+}
+
+.ytp-support-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+.ytp-support-link {
+  display: inline-flex;
+  align-items: center;
+  min-height: 30px;
+  padding: 4px 10px;
+  border: 1px solid var(--ytp-border);
+  border-radius: 999px;
+  color: var(--ytp-text);
+  font-size: 11px;
+  text-decoration: none;
+  transition: background-color 140ms ease, border-color 140ms ease, color 140ms ease;
+}
+
+.ytp-support-link:hover,
+.ytp-support-link:focus-visible {
+  border-color: rgba(232,197,104,.65);
+  background: rgba(232,197,104,.1);
+  color: #ffe39a;
+}
+
+.ytp-support-author:hover,
+.ytp-support-author:focus-visible,
+.ytp-support-contact:hover,
+.ytp-support-contact:focus-visible {
+  color: #ffe39a;
+  text-decoration: underline;
+}
+
+.ytp-support a:focus-visible {
+  outline: 2px solid #ffb74d;
+  outline-offset: 2px;
+}
+
+/* Скрываем верхнюю полосу YouTube ("В этом видео" + крестик), но оставляем #subheader с вкладками */
+ytd-engagement-panel-section-list-renderer[target-id="engagement-panel-macro-markers-description-chapters"] > #header ytd-engagement-panel-title-header-renderer #header,
+ytd-engagement-panel-section-list-renderer[target-id="engagement-panel-macro-markers-auto-chapters"] > #header ytd-engagement-panel-title-header-renderer #header {
+  min-height: 0 !important;
+  padding: 0 !important;
+  border: none !important;
+}
+ytd-engagement-panel-section-list-renderer[target-id="engagement-panel-macro-markers-description-chapters"] > #header ytd-engagement-panel-title-header-renderer #title-container,
+ytd-engagement-panel-section-list-renderer[target-id="engagement-panel-macro-markers-description-chapters"] > #header ytd-engagement-panel-title-header-renderer #visibility-button,
+ytd-engagement-panel-section-list-renderer[target-id="engagement-panel-searchable-transcript"] > #header,
+ytd-engagement-panel-section-list-renderer[target-id="engagement-panel-macro-markers-auto-chapters"] > #header ytd-engagement-panel-title-header-renderer #title-container,
+ytd-engagement-panel-section-list-renderer[target-id="engagement-panel-macro-markers-auto-chapters"] > #header ytd-engagement-panel-title-header-renderer #visibility-button {
+  display: none !important;
+}
+
+.ytp-close-button {
+  background: transparent !important;
+  border: none !important;
+  color: #f1f1f1 !important;
+  padding: 6px !important;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+}
+.ytp-close-button:hover {
+  background: rgba(255, 255, 255, 0.1) !important;
+  border-radius: 50%;
+}
+
+/* Вкладки на панели «Эпизоды» в стиле .ytp-toolbar */
+ytd-engagement-panel-section-list-renderer[target-id="engagement-panel-macro-markers-description-chapters"] #subheader,
+ytd-engagement-panel-section-list-renderer[target-id="engagement-panel-macro-markers-auto-chapters"] #subheader {
+  background: #181818 !important;
+  padding: 8px 12px !important;
+  border-bottom: 1px solid #303030 !important;
+}
+ytd-engagement-panel-section-list-renderer[target-id="engagement-panel-macro-markers-description-chapters"] yt-chip-cloud-renderer #chips,
+ytd-engagement-panel-section-list-renderer[target-id="engagement-panel-macro-markers-auto-chapters"] yt-chip-cloud-renderer #chips {
+  display: flex !important;
+  gap: 8px !important;
+}
+ytd-engagement-panel-section-list-renderer[target-id="engagement-panel-macro-markers-description-chapters"] yt-chip-cloud-chip-renderer,
+ytd-engagement-panel-section-list-renderer[target-id="engagement-panel-macro-markers-auto-chapters"] yt-chip-cloud-chip-renderer {
+  margin: 0 !important;
+  background: #272727 !important;
+  border: 1px solid #3a3a3a !important;
+  border-radius: 8px !important;
+  color: #f1f1f1 !important;
+}
+ytd-engagement-panel-section-list-renderer[target-id="engagement-panel-macro-markers-description-chapters"] yt-chip-cloud-chip-renderer[selected],
+ytd-engagement-panel-section-list-renderer[target-id="engagement-panel-macro-markers-auto-chapters"] yt-chip-cloud-chip-renderer[selected] {
+  border-color: #ff4e45 !important;
+  background: #272727 !important;
+}
+
+/* Единая стилистика для вкладки «Эпизоды» — как у расшифровки:
+   тот же шрифт, тот же отступ, та же подсветка строки. */
+.ytp-ext-panel ytd-macro-markers-list-renderer {
+  background: transparent !important;
+  color: #f1f1f1 !important;
+  padding: 8px 12px !important;
+}
+.ytp-ext-panel ytd-macro-markers-list-item-renderer {
+  background: transparent !important;
+  border-radius: 8px !important;
+  margin: 0 0 4px !important;
+  padding: 6px 8px !important;
+  transition: background 0.15s ease !important;
+}
+.ytp-ext-panel ytd-macro-markers-list-item-renderer:hover {
+  background: rgba(255, 255, 255, 0.06) !important;
+}
+.ytp-ext-panel ytd-macro-markers-list-item-renderer[active] {
+  background: rgba(255, 213, 79, 0.14) !important;
+}
+.ytp-ext-panel ytd-macro-markers-list-item-renderer h3,
+.ytp-ext-panel ytd-macro-markers-list-item-renderer .macro-markers {
+  color: #d0d0d0 !important;
+  font: 500 16px/24px Roboto, Arial, sans-serif !important;
+}
+.ytp-ext-panel ytd-macro-markers-list-item-renderer #time {
+  background: rgba(255, 255, 255, 0.1) !important;
+  color: #aaaaaa !important;
+  border-radius: 100px !important;
+  padding: 2px 6px !important;
+  font: 500 12px/18px Roboto, Arial, sans-serif !important;
+}
+
+/* Стилизация кнопки «Показывать в комментариях к текущему моменту видео» */
+ytd-engagement-panel-section-list-renderer #footer yt-button-shape button,
+ytd-engagement-panel-section-list-renderer #sync-button button {
+  background: #272727 !important;
+  color: #f1f1f1 !important;
+  border: 1px solid #3a3a3a !important;
+  border-radius: 999px !important;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.45) !important;
+}
+ytd-engagement-panel-section-list-renderer #footer yt-button-shape button:hover,
+ytd-engagement-panel-section-list-renderer #sync-button button:hover {
+  background: #333333 !important;
+  border-color: #555555 !important;
+}
+
+/* Заголовок списка секций расшифровки («Все видео» и подобные полосы)
+   в панели не нужен. */
+.ytp-ext-panel .ytSectionListRendererHeader,
+.ytp-ext-panel .ytSectionListRendererHeader * {
+  display: none !important;
+}
+
+/* Круглые иконочные кнопки — один размер, без лишних отступов. */
+.ytp-icon-button {
+  width: 32px;
+  min-width: 32px;
+  padding: 0;
+}
+
+/* Вкладка, для которой не нашёлся родной переключатель: остаётся на месте,
+   но выглядит неактивной. */
+.ytp-tab-button.ytp-tab-unavailable {
+  opacity: 0.55;
+}
+.ytp-ext-panel :is(.ytSectionListRendererSyncContainer, #sync-button, .ytp-duplicate-sync,
+  [aria-label^="Показывать комментарии к текущему моменту" i],
+  [aria-label^="Show comments at the current" i]) { display:none !important; }
+.ytp-tools .ytp-jump-button[aria-pressed="true"] {
+  background:#b4e6d7 !important; color:#102a25 !important; border-color:#b4e6d7 !important;
+}
+.ytp-tools .ytp-jump-button[aria-pressed="false"] {
+  background:transparent !important; color:#aaa !important; border-color:#555 !important;
+}
+.ytp-tools .ytp-tab-button:disabled { pointer-events:none; opacity:.42; }
+.ytp-tools .ytp-tab-button[aria-selected="true"] { background:#383838; color:white; }
+.ytp-tools .ytp-tab-button[hidden] {display:none !important}
+.ytp-tools .ytp-tab-button {flex:0 1 auto;padding:0 9px}
+.ytp-tab-label {overflow:hidden;white-space:nowrap;text-overflow:ellipsis}
+.ytp-tools .ytp-jump-button {flex:0 0 36px;min-width:36px;width:36px}
+.ytp-tools .ytp-main-row {min-width:0}
+.ytp-ext-panel .ytp-centered {overflow-anchor:none;scroll-behavior:auto !important}
+.ytp-ext-panel .ytp-centered::before,.ytp-ext-panel .ytp-centered::after {
+  content:"";display:block;height:var(--ytp-edge);flex:0 0 var(--ytp-edge);pointer-events:none;
+}
+@container ytp-tools (max-width:380px) {
+  .ytp-tools .ytp-tab-button {font-size:12px;padding:0 6px}
+  .ytp-tools .ytp-solid-language-label {display:none}
+}
+.ytp-ext-panel #content:has(.ytp-tools) {
+  background:#202124 !important;
+  --yt-spec-base-background:#202124;
+  --yt-spec-text-primary:#f5f6fa;
+  --yt-spec-text-secondary:#c7ccd4;
+  --yt-spec-icon-active-other:#f5f6fa;
+  --yt-spec-badge-chip-background:#38393c;
+  --yt-spec-10-percent-layer:#38393c;
+  color:#f5f6fa;
+}
+.ytp-ext-panel .ytSectionListRendererContents {background:#202124!important}
+.ytp-ext-panel .ytwMacroMarkersPanelItemViewModelHost {color:#f5f6fa}
+.ytp-ext-panel .ytp-tools {background:#101113}
+.ytp-ext-panel :is(transcript-segment-view-model,ytd-transcript-segment-renderer) {
+  max-width:var(--bt-width)!important;
+  color:var(--bt-active-color,var(--bt-color))!important;
+  line-height:var(--bt-height)!important;
+  text-align:var(--bt-align)!important;
+}
+.ytp-ext-panel :is(transcript-segment-view-model,ytd-transcript-segment-renderer)
+:is(.ytAttributedStringHost,.ytAttributedStringHost *,[role="text"],[role="text"] *,.segment-text,.segment-text *,yt-formatted-string,yt-formatted-string *,.segment-timestamp,.ytwTranscriptSegmentViewModelTimestamp):not(.ytp-trans,.ytp-trans *) {
+  font-family:var(--bt-font)!important;
+  font-size:var(--bt-size)!important;
+  font-weight:var(--bt-weight)!important;
+  color:var(--bt-active-color,var(--bt-color))!important;
+  line-height:var(--bt-height)!important;
+  text-align:var(--bt-align)!important;
+}
+.ytp-ext-panel.bt-no-time :is(.segment-timestamp,.ytwTranscriptSegmentViewModelTimestamp) { display:none!important }
+.ytp-ext-panel .ytp-current.ytp-active-text-color {color:var(--ytp-current-text-color)!important}
+.ytp-ext-panel .bt-chapters {
+  position:absolute; inset:100% 0 auto; z-index:12; background:#202124;
+  overflow:auto; overscroll-behavior:contain; scrollbar-width:thin;
+  padding:6px 10px; box-sizing:border-box; text-align:left;
+}
+.bt-chapters .bt-chapter {
+  display:flex; align-items:baseline; gap:12px; width:100%; padding:15px 10px;
+  color:#e7ebef; background:none; border:0; border-radius:9px; text-align:left;
+  font:15px/1.4 "Segoe UI",sans-serif; cursor:pointer;
+}
+.bt-chapter span {min-width:60px;font-size:13px;font-variant-numeric:tabular-nums;color:#a3decd}
+.bt-chapter strong {font-weight:550}
+.bt-chapters .bt-chapter[aria-current] {background:#29443f}
+.bt-chapters .bt-chapter:hover {background:#363e44}
+.bt-chapter:focus-visible {outline:2px solid #a3decd}
+.ytp-ext-panel .ytwTimelineChapterViewModelTitle { color:#e7ebef!important }
+
+.ytp-ext-panel .ytp-current.ytp-active-text-color {
+  --bt-active-color:var(--ytp-current-text-color,#ffd54f);
+  color:var(--bt-active-color)!important;
+}
+.ytp-ext-panel .ytp-current.ytp-active-text-color :is(.ytp-prim,.ytp-trans,.ytAttributedStringHost,.segment-text,[role="text"],yt-formatted-string,.ytAttributedStringHost *) {
+  color:var(--bt-active-color)!important;
+}

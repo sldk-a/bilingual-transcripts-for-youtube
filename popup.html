@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <title>Bilingual Transcripts for YouTube</title>
+  <link rel="stylesheet" href="panel.css">
+  <style>
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      width: 460px;
+      min-width: 440px;
+      min-height: 520px;
+      max-width: 100vw;
+      max-height: min(900px, 100vh);
+      overflow-y: auto;
+      overflow-x: hidden;
+      background: #181818;
+      color: #f1f1f1;
+      font-family: Roboto, Arial, sans-serif;
+      font-size: 13.5px;
+      scrollbar-width: thin;
+      scrollbar-color: #606060 transparent;
+    }
+    .ytp-settings {
+      max-height: none;
+      border-bottom: 0;
+      background: #181818;
+      width: 100%;
+      overflow-x: hidden;
+    }
+    .popup-head {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      min-height: 60px;
+      padding: 10px 14px;
+      border-bottom: 1px solid #303030;
+    }
+    .popup-logo { width: 34px; height: 34px; flex: 0 0 auto; }
+    .popup-brand { min-width: 0; flex: 1 1 auto; }
+    .popup-head strong { display: block; font-size: 14px; line-height: 1.25; }
+    .popup-brand small { display: block; margin-top: 3px; color: #a7a7a7; font-size: 12px; }
+    .popup-status {
+      padding: 0 14px 6px;
+      font-size: 12px;
+      color: #aaa;
+    }
+  </style>
+  <link rel="stylesheet" href="settings.css">
+</head>
+<body class="ytp-popup">
+  <header class="popup-head">
+    <img class="popup-logo" src="icons/icon-48.svg" alt="">
+    <div class="popup-brand">
+      <strong>Bilingual Transcripts for YouTube</strong>
+      <small>Автор: sldk</small>
+    </div>
+  </header>
+  <div class="popup-status" id="status">Изменения сохраняются автоматически.</div>
+  <div id="root"></div>
+  <script src="i18n.js"></script>
+  <script src="common.js"></script>
+  <script src="popup.js"></script>
+</body>
+</html>

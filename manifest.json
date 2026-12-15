@@ -1,0 +1,67 @@
+{
+  "manifest_version": 2,
+  "name": "Bilingual Transcripts for YouTube",
+  "version": "1.4.21",
+  "description": "Панель расшифровки YouTube: настройки, перевод, подсветка текущей реплики и сплошной режим.",
+  "homepage_url": "https://github.com/sldk-a/bilingual-transcripts-for-youtube",
+  "developer": {
+    "name": "sldk",
+    "url": "https://boosty.to/sldk"
+  },
+  "browser_specific_settings": {
+    "gecko": {
+      "id": "yt-transcript-panel@multitool.local",
+      "strict_min_version": "115.0",
+      "data_collection_permissions": {
+        "required": [
+          "websiteContent"
+        ]
+      }
+    }
+  },
+  "permissions": [
+    "storage",
+    "tabs",
+    "https://www.youtube.com/*",
+    "https://translate.googleapis.com/*",
+    "https://clients5.google.com/*"
+  ],
+  "content_scripts": [
+    {
+      "matches": [
+        "https://www.youtube.com/*"
+      ],
+      "js": [
+        "i18n.js",
+        "common.js",
+        "content.js"
+      ],
+      "css": [
+        "panel.css"
+      ],
+      "run_at": "document_idle"
+    }
+  ],
+  "background": {
+    "scripts": [
+      "background.js"
+    ],
+    "persistent": false
+  },
+  "options_ui": {
+    "page": "options.html",
+    "open_in_tab": true
+  },
+  "icons": {
+    "48": "icons/icon-48.svg",
+    "96": "icons/icon-96.svg"
+  },
+  "browser_action": {
+    "default_title": "Bilingual Transcripts for YouTube",
+    "default_popup": "popup.html",
+    "default_icon": {
+      "48": "icons/icon-48.svg",
+      "96": "icons/icon-96.svg"
+    }
+  }
+}
